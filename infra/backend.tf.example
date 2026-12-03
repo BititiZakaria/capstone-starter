@@ -1,0 +1,22 @@
+# Exemple de configuration de backend distant (Exercice 4 - TP 7)
+# Pour utiliser un backend distant en equipe (etat partage et verrouillage),
+# copier le bloc souhaite dans main.tf (bloc terraform { ... }) et executer : terraform init -migrate-state
+
+# --- Option 1 : Backend AWS S3 (avec verrouillage natif S3 ou DynamoDB) ---
+# terraform {
+#   backend "s3" {
+#     bucket       = "capstone-devops-tfstate-esisa"
+#     key          = "kind/infra/terraform.tfstate"
+#     region       = "eu-west-3"
+#     encrypt      = true
+#     use_lockfile = true
+#   }
+# }
+
+# --- Option 2 : Backend Google Cloud Storage (GCS) ---
+# terraform {
+#   backend "gcs" {
+#     bucket = "capstone-devops-tfstate-esisa"
+#     prefix = "kind/infra"
+#   }
+# }

@@ -3,4 +3,7 @@ __pycache__/
 .env
 *.tfstate*
 .terraform/
+.terraform.lock.hcl
 terraform.tfvars
+*.tfplan
+tfplan

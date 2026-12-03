@@ -1,4 +1,6 @@
 terraform {
+  required_version = ">= 1.5.0"
+
   required_providers {
     kubernetes = {
       source  = "hashicorp/kubernetes"
@@ -8,21 +10,32 @@ terraform {
 }
 
 provider "kubernetes" {
-  config_path    = "~/.kube/config"
-  config_context = "kind-devops"
+  config_path    = var.kubeconfig_path
+  config_context = var.kube_context
 }
 
-variable "namespace" {
-  type    = string
-  default = "capstone"
-}
+module "namespace" {
+  source = "./modules/namespace"
 
-resource "kubernetes_namespace" "app" {
-  metadata {
-    name = var.namespace
+  name = var.namespace
+  labels = {
+    managed-by = "terraform"
+    project    = "capstone"
   }
 }
 
-output "namespace" {
-  value = kubernetes_namespace.app.metadata[0].name
+resource "kubernetes_config_map" "app" {
+  metadata {
+    name      = var.config_map_name
+    namespace = module.namespace.name
+    labels = {
+      managed-by = "terraform"
+      app        = "capstone-api"
+    }
+  }
+
+  data = {
+    LOG_LEVEL = var.log_level
+    APP_ENV   = var.app_env
+  }
 }
