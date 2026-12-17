@@ -5,4 +5,20 @@ groups:
         expr: >
           sum(rate(http_requests_total{status=~"5.."}[5m]))
           / sum(rate(http_requests_total[5m])) > 0.05
-        for: 5m
+        for: 15s
+        labels:
+          severity: critical
+          service: capstone-api
+        annotations:
+          summary: "Taux d'erreurs HTTP 5xx élevé sur capstone-api"
+          description: "Le ratio d'erreurs 5xx dépasse 5% sur les 5 dernières minutes (valeur actuelle : {{ $value | humanizePercentage }})."
+      - alert: HighLatencyP95
+        expr: >
+          histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m]))) > 0.5
+        for: 1m
+        labels:
+          severity: warning
+          service: capstone-api
+        annotations:
+          summary: "Latence p95 supérieure à 500ms sur capstone-api"
+          description: "La latence p95 est de {{ $value }}s sur les 5 dernières minutes."
