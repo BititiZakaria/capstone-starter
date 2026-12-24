@@ -7,3 +7,7 @@ __pycache__/
 terraform.tfvars
 *.tfplan
 tfplan
+mlflow.db
+mlruns/
+mlartifacts/
+audit.log

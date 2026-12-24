@@ -5,7 +5,7 @@ metadata:
   labels:
     app: capstone-api
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: capstone-api
@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: capstone-api:0.1
+          image: capstone-api:0.2
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000

@@ -20,11 +20,27 @@ jobs:
       - run: pip install -r requirements.txt -r requirements-dev.txt
       - run: ruff check .
       - run: pytest -q --junitxml=report-${{ matrix.python-version }}.xml
-      - uses: actions/upload-artifact@v4
+      - name: Upload test report
+        uses: actions/upload-artifact@v4
         if: always()
         with:
           name: test-report-${{ matrix.python-version }}
           path: report-${{ matrix.python-version }}.xml
+
+  ml-quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install mlflow scikit-learn
+      - name: Run MLflow training and check accuracy threshold
+        env:
+          MLFLOW_TRACKING_URI: sqlite:///mlflow.db
+          MIN_ACCURACY: "0.85"
+        run: python ml/train.py
 
   build:
     needs: test

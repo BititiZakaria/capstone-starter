@@ -26,3 +26,13 @@ def test_config():
 
 def test_predict():
     assert client.get("/predict?x=1").json()["label"] == "positive"
+
+
+def test_ask(monkeypatch):
+    monkeypatch.setenv("USE_LOCAL_FALLBACK", "1")
+    r = client.post("/ask?prompt=bonjour")
+    assert r.status_code == 200
+    body = r.json()
+    assert "latency_s" in body
+    assert "total_tokens" in body
+    assert body["total_tokens"] > 0
