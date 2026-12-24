@@ -10,3 +10,4 @@ tfplan
 mlflow.db
 mlruns/
 mlartifacts/
+audit.log
