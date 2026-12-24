@@ -38,7 +38,7 @@ jobs:
       - run: pip install mlflow scikit-learn
       - name: Run MLflow training and check accuracy threshold
         env:
-          MLFLOW_TRACKING_URI: file:./mlruns
+          MLFLOW_TRACKING_URI: sqlite:///mlflow.db
           MIN_ACCURACY: "0.85"
         run: python ml/train.py
 
