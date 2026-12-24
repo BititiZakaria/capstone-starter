@@ -2,7 +2,9 @@ import os
 import time
 
 import requests
+# pyrefly: ignore[missing-import]
 from fastapi import FastAPI, HTTPException, Request
+# pyrefly: ignore[missing-import]
 from prometheus_client import Counter, Histogram, make_asgi_app
 
 app = FastAPI(title="capstone-api")
